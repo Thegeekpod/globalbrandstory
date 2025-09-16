@@ -1,0 +1,584 @@
+@import "tailwindcss";
+
+/* ===========
+   Global Variables
+   =========== */
+:root {
+  --color-background: #0f0f0f;
+  --color-foreground: #ffffff;
+  --color-header: #111111;
+  --color-nav-bg: #25232399;
+  --color-nav-hover: #ff5c39;
+  --color-dropdown-bg: #1a1a1a;
+  --color-dropdown-hover: #2a2a2a;
+  --color-button-bg: #E73D26;
+  --color-button-hover: #e04a2a;
+
+
+  --max-width: 1200px;
+  --width-765: 765px;
+  --width-1024: 1024px;
+
+  --border-radius: 16px;
+  --font-size-base: 18px;
+  --font-family-bold: 'Gilroy-Bold';
+  --font-family-gilory-regular: 'Gilroy-regular';
+
+}
+
+/* ===========
+   Font Faces
+   =========== */
+@font-face {
+  font-family: 'Gilroy-Bold';
+  src: url('/fonts/Gilroy-Bold.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Gilroy-regular';
+  src: url('/fonts/Gilroy-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('/fonts/Poppins-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* ===========
+   Base Styles
+   =========== */
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-family-regular);
+  margin: 0;
+  padding: 0;
+}
+
+/* ===========
+   Header
+   =========== */
+.header {
+  /* background-color: var(--color-header); */
+  width: 100%;
+  padding: 1.5rem 2rem;
+  position: absolute;
+  top: 0;
+  z-index: 50;
+}
+
+.headerContainer {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-foreground);
+  display: flex;
+  align-items: center;
+}
+
+.headerLogo {
+  width: 50%;
+}
+
+.logo span {
+  font-size: 1rem;
+  position: relative;
+  top: -8px;
+  right: -1px;
+}
+
+
+
+/* ===========
+   Contact Button
+   =========== */
+.contactButton {
+  background: var(--color-button-bg);
+  color: var(--color-foreground);
+  font-family: var(--font-family-regular);
+  font-size: var(--font-size-base);
+  padding: 15px 20px;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.contactButton:hover {
+  background-color: var(--color-button-hover);
+}
+
+/* ===========
+   Mobile Menu Button
+   =========== */
+.mobileMenuButton {
+  display: none;
+  background: none;
+  color: var(--color-foreground);
+  font-size: 1.5rem;
+  border: none;
+  cursor: pointer;
+}
+
+/* Container for top-level nav item */
+/* ===========
+   Navigation
+   =========== */
+.navLinks {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-45%);
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  background: var(--color-nav-bg, #ffffff);
+  padding: 0 20px;
+  border: 1px solid transparent;
+  backdrop-filter: blur(10.2px);
+  border-radius: var(--border-radius, 8px);
+  z-index: 999;
+}
+
+.navItem {
+  position: relative;
+  color: var(--color-foreground, #333);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.navItem .navTitle {
+  display: flex;
+  align-items: center;
+  font-family: var(--font-family-gilory-regular, sans-serif);
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 100%;
+  letter-spacing: 0;
+  cursor: pointer;
+  gap: 0.25rem;
+  padding: 20px 0px;
+}
+
+.navItem:hover {
+  color: var(--color-nav-hover, #007BFF);
+}
+
+/* Dropdown wrapper */
+.dropdown.translateX-32 {
+  transform: translatex(-26.68%);
+}
+.dropdown.translateX-66 {
+  transform: translatex(-66.4%);
+}
+
+
+.dropdown {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  /* Center relative to parent */
+  transform: translateX(-52%);
+  /* Align center */
+  background-color: var(--color-dropdown-bg, #fff);
+  min-width: 200px;
+  padding: 0px;
+  flex-wrap: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  /* visibility: visible;
+  opacity: 1; */
+  gap: 30px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  z-index: 100;
+  border-radius: 10px;
+  overflow: hidden;
+  /* animation: dropdownFadeIn 0.3s ease-in-out; */
+  padding: 15px;
+  max-height: 450px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-button-bg) transparent;
+  transition: visibility 0.3s ease;
+
+
+}
+
+.drop-dwon-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(150px, 1fr));
+  /* 2 equal columns */
+  gap: 12px;
+  gap: 10px;
+}
+
+/* .dropdown::-webkit-scrollbar {
+  width: 8px;
+}
+
+.dropdown::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.dropdown::-webkit-scrollbar-thumb {
+  background-color: var(--color-button-bg);
+  border-radius: 4px;
+} */
+
+.scrollIndicator {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 16px;
+  color: var(--color-button-bg);
+  animation: bounceDown 1.2s infinite;
+  pointer-events: none;
+  z-index: 10;
+}
+
+@keyframes bounceDown {
+
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  50% {
+    transform: translateX(-50%) translateY(5px);
+  }
+}
+
+.dropdown::-webkit-scrollbar {
+  width: 8px;
+}
+
+.dropdown::-webkit-scrollbar-thumb {
+  background-color: var(--color-button-bg);
+  border-radius: 4px;
+}
+
+/* Keep dropdown visible during any hover */
+.navLinks:hover,.navItem:hover .dropdown,
+.navItem:focus-within .dropdown,
+.dropdown:hover,
+.dropdown:focus-within {
+  opacity: 1;
+  visibility: visible;
+
+}
+
+
+/* Optional custom position shift */
+/* .translateX-32 {
+  transform: translateX(8rem);
+} */
+
+/* Dropdown section for main and nested items */
+.dropdownSection {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 280px;
+  max-width: 568px;
+}
+
+/* Dropdown container for multiple sections */
+.dropdownContainer {
+  display: flex;
+  gap: 30px;
+  width: 903px;
+
+}
+
+/* Basic dropdown item */
+
+.dropdownItem {
+  color: #ffffff;
+  padding: 0.7rem;
+  display: block;
+  text-decoration: none;
+  font-family: var(--font-family-gilory-regular);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  max-height: 200px;
+  transition: background-color 0.25s ease, color 0.25s ease;
+  border-radius: 6px;
+
+}
+
+.dropdownItem:hover {
+  background-color: #f0f0f0;
+  color: #111;
+}
+
+/* Multi-column styling */
+.st1column {
+  font-weight: 500;
+  color: #ffffff;
+}
+
+/* Active item highlight */
+.active-link {
+  color: #e73d26;
+  background-color: #f0f0f0;
+
+}
+
+/* Image preview styling */
+.dropdownImage {
+  min-width: 180px;
+  display: flex;
+  align-items: center;
+}
+
+.menuPreviewImage {
+  object-fit: cover;
+  /* border-radius: 6px; */
+  width: 30px;
+  height: 30px;
+  /* box-shadow: 0 4px 12px #0000001f; */
+}
+
+/* Animations */
+
+/* Animation only affects Y and opacity */
+@keyframes dropdownFadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+.orange-btn{
+    background-color: #E73D26;
+    padding: 10px 20px;
+    border-radius: 20px;
+}
+
+.orange-btn-outline{
+  border: 1px solid #E73D26;
+  padding: 10px 20px;
+  border-radius: 20px;
+}
+
+
+/* ===========
+   Responsive Styles
+   =========== */
+@media (max-width: 1024px) {
+  .navLinks {
+    display: none;
+  }
+
+  .mobileMenuButton {
+    display: block;
+  }
+
+  .navLinksMobile {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: var(--color-dropdown-bg);
+    padding: 1rem;
+    gap: 1rem;
+    z-index: 40;
+  }
+
+  .navLinksMobile .navItem {
+    padding: 0.5rem 0;
+  }
+
+  .navLinksMobile .dropdown {
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    margin: 0.5rem 1rem 0 1rem;
+    width: calc(100% - 2rem);
+    box-shadow: none;
+    padding: 0.5rem 0;
+  }
+
+  .dropdownContainer {
+    flex-direction: column;
+  }
+
+  .dropdownSection {
+    width: 100%;
+    border-bottom: 1px solid var(--color-dropdown-hover);
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .dropdownSection:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+  }
+}
+
+
+
+
+/* mobile  */
+
+/* Hide on mobile only */
+@media (max-width: 768px) {
+  .mobile-hidden {
+    display: none !important;
+  }
+
+  .header {
+    padding: 1.5rem 1rem
+  }
+
+  .mobileMenuHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin: 20px 0px;
+    font-size: 16px;
+    font-family: var(--font-family-gilory-regular);
+  }
+
+  .mobileMenuContent {
+    padding: 0px 10px;
+    display: flex;
+    flex-direction: column;
+    margin: -5px 0 0 10px;
+    gap: 20px;
+    border-left: 1px solid;
+  }
+
+  .mobileMenuSectionHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    font-size: 16px;
+    font-family: var(--font-family-gilory-regular);
+  }
+
+  .mobileMenuSubItems {
+    display: flex;
+    flex-direction: column;
+    border-left: 1px solid #fff;
+    margin-left: 10px;
+    margin-top: 10px;
+    padding-left: 10px;
+    gap: 10px;
+  }
+
+  .mobileMenuSubItemHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    font-size: 16px;
+    font-family: var(--font-family-gilory-regular);
+  }
+
+  .mobileMenuSubChildren {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+    border-left: 1px solid #fff;
+    padding-left: 10px;
+    margin-left: 10px;
+  }
+}
+
+/* Show on tablet and up (from 769px) */
+@media (min-width: 769px) {
+  .mobile-hidden {
+    display: block !important;
+  }
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+h1{
+  font-size: 61px;
+  font-weight: 400;
+  font-family: var(--font-family-bold);
+  line-height: 120%;
+}
+h2{
+  font-size: 50px;
+  font-weight: 400;
+  font-family: var(--font-family-bold);
+  line-height: 120%;
+}
+p{
+  font-size: 24px;
+  font-weight: 400;
+  font-family: var(--font-family-gilory-regular);
+  line-height: 130%;
+}
+h4{
+  font-size: 24px;
+  font-weight: 400;
+  font-family: var(--font-family-gilory-regular);
+  line-height: 130%;
+}
+h5{
+  font-size: 18px;
+  font-weight: 400;
+  font-family: var(--font-family-gilory-regular);
+  line-height: 130%;
+}
+ul li{
+  font-size: 24px;
+  font-weight: 400;
+  font-family: var(--font-family-gilory-regular);
+  line-height: 130%;
+  list-style-type: disc;
+  margin-left: 20px;
+  margin-bottom: 10px;
+}
+
+
+@media (max-width: 768px) {
+  h1{
+    font-size: 32px;
+  }
+
+  h2{
+    font-size: 28px;
+  }
+}
